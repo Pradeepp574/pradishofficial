@@ -1,0 +1,26 @@
+backend:
+  name: github
+  repo: Pradeepp574/pradishofficial
+  branch: main
+
+media_folder: uploads
+public_folder: /uploads
+
+collections:
+  - name: website
+    label: Website content
+    files:
+      - name: posts
+        label: Latest posts (Updates section)
+        file: posts.json
+        fields:
+          - label: Posts
+            name: posts
+            widget: list
+            add_to_top: true
+            summary: "{{fields.title}}"
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Description, name: text, widget: text, required: false }
+              - { label: "Link (YouTube, TikTok, Facebook... must start with https://)", name: link, widget: string, required: false }
+              - { label: "Photo (optional)", name: image, widget: image, required: false }
